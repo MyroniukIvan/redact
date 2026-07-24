@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: redact-postgres
+    environment:
+      POSTGRES_USER: redact
+      POSTGRES_PASSWORD: redact
+      POSTGRES_DB: redact
+    ports:
+      - "5432:5432"
+    volumes:
+      - redact-pg:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    container_name: redact-redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  redact-pg:
